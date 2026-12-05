@@ -1,0 +1,43 @@
+# Project: Tetris
+# Makefile created by Embarcadero Dev-C++ 6.3
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = src/GestorPuntajes.o src/InterfazSFML.o src/Juego.o src/main.o src/Pieza.o src/Tablero.o
+LINKOBJ  = src/GestorPuntajes.o src/InterfazSFML.o src/Juego.o src/main.o src/Pieza.o src/Tablero.o
+LIBS     = -L"C:/mingw64/lib" -L"C:/mingw64/x86_64-w64-mingw32/lib" -static-libgcc -L"C:/SFML/lib" -lsfml-graphics -lsfml-window -lsfml-system
+INCS     = -I"C:/mingw64/include" -I"C:/mingw64/x86_64-w64-mingw32/include" -I"C:/mingw64/lib/gcc/x86_64-w64-mingw32/13.1.0/include" -I"C:/SFML/include"
+CXXINCS  = -I"C:/mingw64/include" -I"C:/mingw64/x86_64-w64-mingw32/include" -I"C:/mingw64/lib/gcc/x86_64-w64-mingw32/13.1.0/include" -I"C:/SFML/include"
+BIN      = Tetris.exe
+CXXFLAGS = $(CXXINCS) -std=c++17
+CFLAGS   = $(INCS) 
+DEL      = C:\Program Files (x86)\Embarcadero\Dev-Cpp\devcpp.exe INTERNAL_DEL
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${DEL} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+src/GestorPuntajes.o: src/GestorPuntajes.cpp
+	$(CPP) -c src/GestorPuntajes.cpp -o src/GestorPuntajes.o $(CXXFLAGS)
+
+src/InterfazSFML.o: src/InterfazSFML.cpp
+	$(CPP) -c src/InterfazSFML.cpp -o src/InterfazSFML.o $(CXXFLAGS)
+
+src/Juego.o: src/Juego.cpp
+	$(CPP) -c src/Juego.cpp -o src/Juego.o $(CXXFLAGS)
+
+src/main.o: src/main.cpp
+	$(CPP) -c src/main.cpp -o src/main.o $(CXXFLAGS)
+
+src/Pieza.o: src/Pieza.cpp
+	$(CPP) -c src/Pieza.cpp -o src/Pieza.o $(CXXFLAGS)
+
+src/Tablero.o: src/Tablero.cpp
+	$(CPP) -c src/Tablero.cpp -o src/Tablero.o $(CXXFLAGS)
